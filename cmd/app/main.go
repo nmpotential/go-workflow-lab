@@ -15,17 +15,10 @@ func main() {
 	fmt.Fprintln(os.Stdout, greet(*name, *shout))
 }
 
-<<<<<<< HEAD
-// greet returns a greeting for name, or for "world" when name is empty.
-// With shout set, the whole greeting is in capitals.
-func greet(name string, shout bool) string {
-	if name == "" {
-=======
 // greet returns a greeting for name, or for "world" when name is empty
-// or only whitespace.
-func greet(name string) string {
+// or only whitespace. With shout set, the whole greeting is in capitals.
+func greet(name string, shout bool) string {
 	if strings.TrimSpace(name) == "" {
->>>>>>> origin/main
 		name = "world"
 	}
 	msg := "Hello, " + name + "!"

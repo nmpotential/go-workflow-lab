@@ -1,0 +1,15 @@
+# Secret-scan config. gitleaks loads it automatically from the repo root, so
+# CI, the git hooks and the VS Code task all use the same rules.
+title = "go-workflow-lab"
+
+[extend]
+# Keep every built-in rule; only add to it.
+useDefault = true
+
+# Drill-only rule for the planted test secret. The format is made up on
+# purpose, so no real provider's scanner (GitHub's included) reacts to it.
+[[rules]]
+id = "fake-lab-secret"
+description = "Fake secret used only in hook and CI drills"
+regex = '''FAKE_LAB_SECRET_[A-Z0-9]{16}'''
+keywords = ["fake_lab_secret_"]

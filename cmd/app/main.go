@@ -5,6 +5,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"strings"
 )
 
 func main() {
@@ -13,9 +14,10 @@ func main() {
 	fmt.Fprintln(os.Stdout, greet(*name))
 }
 
-// greet returns a greeting for name, or for "world" when name is empty.
+// greet returns a greeting for name, or for "world" when name is empty
+// or only whitespace.
 func greet(name string) string {
-	if name == "" {
+	if strings.TrimSpace(name) == "" {
 		name = "world"
 	}
 	return "Hello, " + name + "!"

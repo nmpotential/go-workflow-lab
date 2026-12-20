@@ -1,0 +1,15 @@
+# Git hooks, installed once per clone with `lefthook install`.
+# Same scanner, version and config as CI, so a local pass means a CI pass.
+# Skipping them with --no-verify is possible; CI still scans everything.
+
+pre-commit:
+  commands:
+    secrets:
+      # Only what is staged for this commit: fast.
+      run: gitleaks git --pre-commit --staged --redact --no-banner .
+
+pre-push:
+  commands:
+    secrets:
+      # Full history on every branch, like CI: catches commits made with --no-verify.
+      run: gitleaks git --redact --no-banner .

@@ -1,0 +1,26 @@
+{
+  // Each task only calls a script or one command, so the editor runs exactly
+  // what the terminal and CI run. No logic lives here.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "check (same as CI)",
+      "type": "shell",
+      "command": "scripts/check",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": ["$go"]
+    },
+    {
+      "label": "secret scan",
+      "type": "shell",
+      "command": "gitleaks git --redact .",
+      "problemMatcher": []
+    },
+    {
+      "label": "doctor",
+      "type": "shell",
+      "command": "scripts/doctor",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# doctor: check this machine's tools against the project's minimums.
+# Exit 0 = all required tools OK, 1 = something missing or too old.
+# Read-only: it installs and changes nothing.
+set -u
+cd "$(dirname "$0")/.." || exit 1
+
+GIT_MIN="${DOCTOR_GIT_MIN:-2.39}"
+fail=0
+
+ok()  { printf 'OK    %s\n' "$1"; }
+bad() { printf 'FAIL  %s\n' "$1"; fail=1; }
+
+# version_ge HAVE WANT: true when HAVE >= WANT (dot-separated numbers).
+version_ge() {
+  [ "$(printf '%s\n%s\n' "$2" "$1" | sort -t. -k1,1n -k2,2n -k3,3n | head -n1)" = "$2" ]
+}
+
+# check NAME HAVE WANT
+check() {
+  if [ -z "$2" ]; then bad "$1 not found (need >= $3)"
+  elif version_ge "$2" "$3"; then ok "$1 $2 (need >= $3)"
+  else bad "$1 $2 is older than $3"
+  fi
+}
+
+git_have=$(git --version 2>/dev/null | sed -n 's/^git version \([0-9][0-9.]*\).*/\1/p')
+check git "$git_have" "$GIT_MIN"
+
+if [ -f go.mod ]; then
+  go_want=$(sed -n 's/^go \([0-9][0-9.]*\).*/\1/p' go.mod)
+  # GOTOOLCHAIN=local: report the installed Go, not a toolchain go.mod asks for.
+  go_have=$(GOTOOLCHAIN=local go env GOVERSION 2>/dev/null | sed -n 's/^go\([0-9][0-9.]*\).*/\1/p')
+  check go "$go_have" "$go_want"
+fi
+
+if command -v gitleaks >/dev/null 2>&1; then
+  ok "gitleaks $(gitleaks version) (local scan; CI runs its own pinned copy)"
+else
+  printf 'WARN  gitleaks not installed: no local secret scan; CI still scans\n'
+fi
+
+exit "$fail"

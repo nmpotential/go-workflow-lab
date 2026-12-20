@@ -1,0 +1,39 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Real or private data (keep real data outside the repository)
+private/
+*.private.*
+*.real.*
+
+# Generated build output (scripts and tools may be committed under bin/)
+/build/
+/dist/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.*
+
+# Editor and OS
+.DS_Store
+*.swp
+
+# Local-only tool settings
+.claude/settings.local.json
+
+# Template installer backups
+.bootstrap/backup/
+
+# Project-specific ignores (add yours below)

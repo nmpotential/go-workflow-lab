@@ -1,0 +1,18 @@
+{
+  // Recommended for this project. VS Code offers them when the folder opens.
+  "recommendations": [
+    "golang.go",
+    "editorconfig.editorconfig",
+    "redhat.vscode-yaml",
+    "timonwong.shellcheck",
+    "github.vscode-github-actions",
+    "github.vscode-pull-request-github",
+    "streetsidesoftware.code-spell-checker",
+    "usernamehw.errorlens"
+  ],
+  // Run files with one click or serve folders: not wanted in this repo.
+  "unwantedRecommendations": [
+    "formulahendry.code-runner",
+    "ritwickdey.liveserver"
+  ]
+}

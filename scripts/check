@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# check: the Go checks, identical in the terminal, in VS Code and in CI.
+# Stops at the first failure.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+unformatted=$(gofmt -l .)
+if [ -n "$unformatted" ]; then
+  printf 'gofmt needed on:\n%s\n' "$unformatted"
+  exit 1
+fi
+
+go vet ./...
+go test -race -count=1 ./...

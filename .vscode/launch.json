@@ -1,0 +1,18 @@
+{
+  // Debug with F5. Uses Delve through the golang.go extension.
+  // Never add tokens, "env" secrets or an "envFile" here: this file is committed.
+  // Debug with fixture input only.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug CLI (fixture input)",
+      "type": "go",
+      "request": "launch",
+      "mode": "auto",
+      // Change cmd/app to this project's main package.
+      "program": "${workspaceFolder}/cmd/app",
+      // Fixture arguments only, for example ["--input", "testdata/sample.json"].
+      "args": []
+    }
+  ]
+}

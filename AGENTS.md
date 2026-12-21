@@ -18,7 +18,34 @@ Fill these in so every session and CI use the same ones.
 
 ## Project rules
 Rules that apply only to this project go here. Do not edit the core rules file.
-- TODO
+
+**Skills (Claude Code).** Use the named skill at each step. The gates in `docs/engineering/supervisor.md` still apply.
+
+| Step | Skill |
+|---|---|
+| Shape a fuzzy idea | `mattpocock-skills:grilling` |
+| Plan | `superpowers:writing-plans` (keep the plan in chat or the scratchpad; no commit steps) |
+| Build | `superpowers:test-driven-development` |
+| Debug | `superpowers:systematic-debugging` |
+| Before saying "done" | `superpowers:verification-before-completion` |
+| Review | `code-review` |
+| PR text | `mattpocock-skills:pr`, with `Fixes #<n>` |
+| Hand off | `mattpocock-skills:handoff`, posted as a comment on the active issue |
 
 ## Current state
-See `docs/STATUS.md`. Update it at every checkpoint.
+**GitHub Issues are the only record of tasks, order, blockers and decisions.** This replaces every core-rules instruction to update `docs/STATUS.md`. Do not write state there.
+
+- **Order:** the issue labelled `next` comes first. At most one open issue has that label.
+- **Blockers:** GitHub's "blocked by" links.
+- **Active issue:** the number in the branch name, `feat/<n>-<slug>`.
+- **Open question for the owner:** an issue labelled `decision` that blocks the work it affects.
+- **Approved but not done:** a comment on the issue it belongs to, plus the label `approved`.
+
+**When the owner decides something, record it at once, before anything else.** No commit is needed. Creating, labelling and commenting on issues here is already approved.
+1. Comment on the issue: `Decision (owner, <date>): "<the owner's exact words>"`. Never record something you inferred; ask instead.
+2. If it answers a `decision` issue, comment there and close that issue.
+3. If it changes the order, move the `next` label.
+
+**Recording a decision is not permission to start work.** Wait for the owner to ask for it.
+
+This repo is public: synthetic text only.
